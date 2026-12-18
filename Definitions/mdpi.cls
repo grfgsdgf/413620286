@@ -61,7 +61,7 @@
   {\colorbox{#1}{$\scriptstyle#2$}}%
   {\colorbox{#1}{$\scriptscriptstyle#2$}}}%
 \RequirePackage{multirow}
-\RequirePackage{microtype} % For command \textls[]{}
+\providecommand{\textls}[2][]{#2} % XeTeX compatibility for course layout
 \RequirePackage{tikz} % For \foreach used for Orcid icon
 \RequirePackage{refcount} % To enable extracting the value of the counter "LastPage" 
 \RequirePackage{changepage} % To adjust the width of the column for the title part and figures/tables (adjustwidth environment)

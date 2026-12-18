@@ -1,6 +1,13 @@
 % Based on the official MDPI ACS LaTeX template.
 % Compile with XeLaTeX twice to resolve the contents and references.
-\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
+\documentclass[information,article,submit,moreauthors]{Definitions/mdpi}
+% Course manuscript: suppress the submission line numbers and journal metadata.
+\renewcommand{\linenumbers}{}
+\renewcommand{\contentleftcolumn}{}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\footrulewidth}{0.4pt}%
+  \fancyfoot[L]{\footnotesize 專業排版與設計｜課程排版示例}\fancyfoot[R]{\footnotesize\thepage}}
+\fancyhead[L]{\footnotesize 專業排版與設計｜課程排版示例}
+\fancyfoot[L]{}\fancyfoot[R]{}
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \setCJKmainfont{Microsoft JhengHei}
@@ -42,7 +49,8 @@
 \subsection{研究目的}
 本文以課堂題目提供的資料建立可閱讀的市場資訊頁面，說明資料如何從原始欄位進入排版成果。目標包括保留原始精度、檢查漲跌方向、標示來源，以及提供可重複使用的簡易計算範例。本文不以三筆資料推估投資報酬。
 \subsection{閱讀架構}
-第二節說明資料與方法，第三節呈現結果，第四節討論使用限制，第五節整理結論。圖一與圖二使用淡江大學校徽作為課堂版面識別，圖檔來源列於參考資料。
+第二節說明資料與方法，第三節呈現結果，第四節核對版面與程式範例，第五節討論使用限制，第六節整理結論。圖一與圖二使用淡江大學校徽作為課堂版面識別，圖檔來源列於參考資料\cite{logo}。
+以使用者任務來看，讀者通常先確認商品名稱與日期，再讀取價格及變動方向。若要追查數值，則需要回到原始資料及計算公式。因此本文將原始表格與計算說明分開呈現，讓快速查閱與仔細核對都能在同一份文件中完成。
 \clearpage
 \section{資料與方法}
 \subsection{資料範圍}
@@ -55,6 +63,7 @@
 其中 $P_{1}$ 為最新價，$P_{0}$ 為隱含基準，$\Delta P$ 為漲跌。當 $P_{0}$ 為零時，比例無法定義，應標記為缺值並回查資料。
 \subsection{版面設計}
 先提供整體欄位，再呈現逐筆細節，符合資訊視覺化由概覽到細節的任務思路\cite{shneiderman}。表格採簡潔線條區分表頭與資料區；數字靠右排列，便於比較位數。顏色只作輔助，方向仍以正負號明確表示。
+整理資料時可先建立固定欄位順序，將日期當作文字保留，避免在沒有年份時被軟體自動轉成其他日期。價格的小數位也依題目保留，核對時才轉成數值。若同一名稱出現多筆紀錄，應以日期和商品識別欄位共同區分，避免更新時誤覆蓋。
 \clearpage
 \section{結果與呈現}
 \subsection{市場焦點表}
@@ -73,6 +82,7 @@
 \end{tabular}
 \end{table}
 以第一列為例，隱含基準為 2,110，計算所得約為 $-4.74\%$。第二列的隱含基準為 324.26，計算後約為 $+2.07\%$。第三列的隱含基準為 125.570，計算後約為 $+1.56\%$。這些核對僅說明題目數字在四捨五入後相容。
+這裡的核對是以題目中的漲跌量反推基準，並非獨立查證交易所行情。若報價來源採用不同的調整方式，反推值可能與歷史收盤價不同。讀者在引用時應保留這項限制，並在取得原始報價紀錄後重新檢查。
 \subsection{圖像識別}
 圖一呈現課程文件的校方識別。圖二在版面示例中沿用相同校徽，方便確認兩張指定圖片均已替換。校徽不承載市場數據，閱讀數字時仍以表一為準。
 \begin{figure}[H]
@@ -104,6 +114,7 @@ print(f"{rate('2010', '-100'):.2f}%")
 \end{lstlisting}
 \subsection{呈現檢查}
 檢查時應逐項比對原始欄位、正負號、千分位與小數位。若輸出與題目百分比略有差異，先確認四捨五入規則，再檢查是否誤用最新價作為分母。保留原始資料與轉換步驟，可讓其他讀者重現核對過程。
+編排後也應檢查圖片比例、圖說與正文引用是否一致。若圖像來源更換，應一起更新來源註記。程式區塊使用自動行號，方便指出計算步驟；論文正文則關閉右側行號，使閱讀版面保持清楚。
 \clearpage
 \section{討論與限制}
 \subsection{比較的界線}
@@ -112,6 +123,7 @@ print(f"{rate('2010', '-100'):.2f}%")
 若未來資料擴充到多個交易日，可用折線圖呈現時間順序，並讓讀者按商品篩選。視覺設計應先確定資料類型、閱讀任務及視覺通道，再決定圖表形式\cite{munzner}。若資料中間缺漏，不應直接連線暗示存在完整觀測。
 \subsection{維護方式}
 資料更新時，應同步更新表格與來源註記。可將資料整理、圖像與論文原始檔分開存放，並以版本紀錄描述每次變更。當欄位名稱或計算規則改變時，應在變更說明中記錄原因，以便追查差異。
+版本紀錄可依工作階段分為範本與素材、論文內容、編譯設定及成果。每次提交應描述具體變更。若需移交給其他人，應連同圖檔與類別檔提供，並在說明文件列出字型及編譯引擎需求，以便重建 PDF。
 \section{結論}
 本文以三筆課堂資料示範市場資訊的整理與排版，將價格、變動量與變動率分開呈現，並以簡單公式核對數值。清楚的欄名、來源與限制說明能協助讀者理解資料。實際決策仍需更多期間、單位及市場背景資訊。
 \begin{adjustwidth}{-\extralength}{0cm}
