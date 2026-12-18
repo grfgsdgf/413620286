@@ -1,0 +1,126 @@
+% Based on the official MDPI ACS LaTeX template.
+% Compile with XeLaTeX twice to resolve the contents and references.
+\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Microsoft JhengHei}
+\setCJKsansfont{Microsoft JhengHei}
+\setCJKmonofont{Microsoft JhengHei}
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\small,numberstyle=\tiny\color{gray},
+  numbers=left,numbersep=8pt,frame=single,breaklines=true,showstringspaces=false,
+  backgroundcolor=\color{gray!5},keywordstyle=\color{blue!65!black}}
+\firstpage{1}
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{}
+\datedecision{}
+\dateaccepted{}
+\datepublished{}
+\Title{台股市場資訊視覺化與投資決策輔助}
+\Author{郭宜庭\authormark{1,*}、王曉明\authormark{1}}
+\AuthorNames{郭宜庭、王曉明}
+\address{\affiliation{1}{淡江大學資訊管理學系；郭宜庭：\href{mailto:izuru4666@gmail.com}{izuru4666@gmail.com}；王曉明：\texttt{wang.xiaoming@example.invalid}}}
+\corres{通訊作者：\href{mailto:izuru4666@gmail.com}{izuru4666@gmail.com}}
+\abstract{市場資訊包含價格、變動量與變動率等欄位，若忽略單位與比較基準，讀者容易將不同商品的數值直接混用。本文以課堂提供的三筆市場資料為例，設計一份可追溯來源的資訊呈現流程。方法包括欄位整理、變動率核對、表格排版與圖像標示。結果顯示，將價格與變動率分欄呈現，並在圖表旁說明資料限制，有助於辨識數值的意義。本文提出可供課堂展示使用的版面與檢核方式；資料量不足以推論未來走勢。}
+\keyword{市場資訊；資料視覺化；資訊管理；表格設計；決策輔助}
+\begin{document}
+\nolinenumbers
+\noindent\textbf{課程資料：}座號 17｜班級 資管3a｜學號 413620286｜姓名 郭宜庭。\\
+\textbf{作者說明：}王曉明為課堂排版示例之虛構組員，示例信箱僅供版面展示。
+\clearpage
+\tableofcontents
+\clearpage
+\section{緒論}
+\subsection{研究背景}
+市場資訊常以連續更新的數字呈現。對讀者而言，最新價回答的是當下資料所列的價格，漲跌與漲跌百分比則分別描述絕對變動和相對變動。若版面缺乏欄名或將不同尺度混在一起，讀者可能把價格較高誤認為表現較好。因此，資訊設計首先應讓資料欄位與其意義清楚對應。
+
+圖形知覺研究指出，視覺編碼的選擇會影響讀者比較數值的方式\cite{cleveland}。在資料筆數很少的情況下，表格能保留精確數字；若要比較多筆變動率，可再考慮以共同基準的長條圖輔助。兩種呈現各有任務，應依讀者要回答的問題選擇。
+\subsection{研究目的}
+本文以課堂題目提供的資料建立可閱讀的市場資訊頁面，說明資料如何從原始欄位進入排版成果。目標包括保留原始精度、檢查漲跌方向、標示來源，以及提供可重複使用的簡易計算範例。本文不以三筆資料推估投資報酬。
+\subsection{閱讀架構}
+第二節說明資料與方法，第三節呈現結果，第四節討論使用限制，第五節整理結論。圖一與圖二使用淡江大學校徽作為課堂版面識別，圖檔來源列於參考資料。
+\clearpage
+\section{資料與方法}
+\subsection{資料範圍}
+資料取自期末考題指定的市場焦點表，共三列。日期只標示月與日，原題未提供年份、交易所、幣別或資料擷取時間。因此本文照錄日期與數字，未自行補上單位。正式使用時，應先向資料提供者確認商品代碼與報價幣別。
+\subsection{欄位整理}
+每列包含時間、名稱、最新價、漲跌及漲跌百分比。處理時先保留名稱原文，再將帶有千分位的價格視為數值進行核對。漲跌欄位保留正負號；百分比則以百分點的顯示格式呈現。若資料缺少前期價格，可由最新價減去漲跌得到隱含的比較基準。
+\begin{equation}
+ P_{0}=P_{1}-\Delta P,\qquad r=\frac{\Delta P}{P_{0}}\times100\% .
+\end{equation}
+其中 $P_{1}$ 為最新價，$P_{0}$ 為隱含基準，$\Delta P$ 為漲跌。當 $P_{0}$ 為零時，比例無法定義，應標記為缺值並回查資料。
+\subsection{版面設計}
+先提供整體欄位，再呈現逐筆細節，符合資訊視覺化由概覽到細節的任務思路\cite{shneiderman}。表格採簡潔線條區分表頭與資料區；數字靠右排列，便於比較位數。顏色只作輔助，方向仍以正負號明確表示。
+\clearpage
+\section{結果與呈現}
+\subsection{市場焦點表}
+表一保留題目給定的三筆資料。台積電與台積電 ADR 是不同報價項目，價格本身不宜直接比較；相對變動率可用來描述各列相對於自身基準的變動，但仍須確認期間一致。
+\begin{table}[H]
+\caption{市場焦點（依課堂題目資料）\label{tab:market}}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+時間 & 名稱 & 最新價 & 漲跌 & 漲跌\% \\
+\midrule
+12/11 & 台積電 & 2,010.00 & -100 & -4.74\% \\
+12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\% \\
+12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+以第一列為例，隱含基準為 2,110，計算所得約為 $-4.74\%$。第二列的隱含基準為 324.26，計算後約為 $+2.07\%$。第三列的隱含基準為 125.570，計算後約為 $+1.56\%$。這些核對僅說明題目數字在四捨五入後相容。
+\subsection{圖像識別}
+圖一呈現課程文件的校方識別。圖二在版面示例中沿用相同校徽，方便確認兩張指定圖片均已替換。校徽不承載市場數據，閱讀數字時仍以表一為準。
+\begin{figure}[H]
+\centering\includegraphics[width=2.2cm]{Figures/Fig1-TKU.jpg}
+\caption{淡江大學校徽：文件識別。\label{fig:logo1}}
+\end{figure}
+\clearpage
+\section{版面核對與程式範例}
+\subsection{圖像與文字}
+\begin{figure}[H]
+\centering\includegraphics[width=2.2cm]{Figures/Fig2-TKU.jpg}
+\caption{淡江大學校徽：圖像替換示例。\label{fig:logo2}}
+\end{figure}
+圖二使用與圖一相同的校徽來源，保持圖像比例，避免拉伸造成辨識困難。圖說說明圖片用途，讓讀者即使跳讀正文也能理解圖片。對需要比較精確數字的任務，表格仍是主要查閱位置。
+\subsection{計算範例}
+程式一使用十進位數值計算變動率。以字串建立數值可保留輸入的小數表示；輸出時再統一顯示兩位小數。程式碼的行號由排版套件自動產生，便於課堂說明。
+\begin{lstlisting}[caption={變動率計算範例},label={lst:rate}]
+from decimal import Decimal
+
+def rate(price, change):
+    p = Decimal(price)
+    d = Decimal(change)
+    base = p - d
+    if base == 0:
+        return None
+    return d / base * 100
+
+print(f"{rate('2010', '-100'):.2f}%")
+\end{lstlisting}
+\subsection{呈現檢查}
+檢查時應逐項比對原始欄位、正負號、千分位與小數位。若輸出與題目百分比略有差異，先確認四捨五入規則，再檢查是否誤用最新價作為分母。保留原始資料與轉換步驟，可讓其他讀者重現核對過程。
+\clearpage
+\section{討論與限制}
+\subsection{比較的界線}
+表一包含不同名稱及日期，無法代表完整市場，也無法單憑三列判定長期趨勢。即使百分比使用共同形式，商品的交易時段、幣別與流動性也可能不同。若要跨市場比較，必須先取得一致的時間基準與匯率資訊。
+\subsection{延伸設計}
+若未來資料擴充到多個交易日，可用折線圖呈現時間順序，並讓讀者按商品篩選。視覺設計應先確定資料類型、閱讀任務及視覺通道，再決定圖表形式\cite{munzner}。若資料中間缺漏，不應直接連線暗示存在完整觀測。
+\subsection{維護方式}
+資料更新時，應同步更新表格與來源註記。可將資料整理、圖像與論文原始檔分開存放，並以版本紀錄描述每次變更。當欄位名稱或計算規則改變時，應在變更說明中記錄原因，以便追查差異。
+\section{結論}
+本文以三筆課堂資料示範市場資訊的整理與排版，將價格、變動量與變動率分開呈現，並以簡單公式核對數值。清楚的欄名、來源與限制說明能協助讀者理解資料。實際決策仍需更多期間、單位及市場背景資訊。
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{參考資料}
+\begin{thebibliography}{9}
+\bibitem{cleveland} Cleveland, W. S.; McGill, R. Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. \textit{J. Am. Stat. Assoc.} 1984, 79, 531--554. \href{https://doi.org/10.1080/01621459.1984.10478080}{doi:10.1080/01621459.1984.10478080}.
+\bibitem{shneiderman} Shneiderman, B. The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. In \textit{Proceedings of the IEEE Symposium on Visual Languages}; 1996; pp. 336--343. \href{https://doi.org/10.1109/VL.1996.545307}{doi:10.1109/VL.1996.545307}.
+\bibitem{munzner} Munzner, T. \textit{Visualization Analysis and Design}; CRC Press: Boca Raton, FL, USA, 2014.
+\bibitem{logo} 淡江大學。校園素材庫：校徽 12cm。\url{https://photo.tku.edu.tw/pic.cshtml?no=71C577E15C3D8C83}。
+\end{thebibliography}
+\end{adjustwidth}
+\end{document}
